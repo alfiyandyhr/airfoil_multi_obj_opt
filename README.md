@@ -1,8 +1,8 @@
 # airfoil_multi_obj_opt
-This contains the results of my multi-objective airfoil optimization project in my master's research.
 
-- [Interactive dashboard on GitHub Pages](https://alfiyandyhr.github.io/airfoil_multi_obj_opt/)
-- [Dash dashboard on Render](https://airfoil-multi-obj-opt-alfi.onrender.com/)
+[Open the interactive dashboard on GitHub Pages](https://alfiyandyhr.github.io/airfoil_multi_obj_opt/) · [Open the original Dash app on Render](https://airfoil-multi-obj-opt-alfi.onrender.com/)
+
+This contains the results of my multi-objective airfoil optimization project in my master's research.
 
 ## GitHub Pages dashboard
 
