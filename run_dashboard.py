@@ -323,4 +323,4 @@ def update_airfoil_plot(clickData):
     return airfoil_plot(coord_np, airfoil_name)
 
 if __name__ == '__main__':
-    app.run_server(debug=True)
+    app.run(debug=True)
