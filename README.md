@@ -8,6 +8,8 @@ This contains the results of my multi-objective airfoil optimization project in 
 
 Compare the LHS, DCGAN, and DCGAN+GF designs in the drag-versus-lift plot. Select a point or choose an airfoil to see its metrics, CFD image, and geometry. The first-generation DCGAN+GF designs share CFD images and profiles with the corresponding DCGAN designs. The build checks their geometry inputs and aerodynamic coefficients before using those assets.
 
+![Dashboard walkthrough showing how to explore the airfoil optimization results](assets/airfoil_opt_results.gif)
+
 GitHub Actions builds and deploys the static dashboard from `main`. To preview it locally, run the following from the repository root and open [http://localhost:8000](http://localhost:8000).
 
 ```bash
