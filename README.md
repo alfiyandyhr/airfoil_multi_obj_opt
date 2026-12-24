@@ -1,6 +1,21 @@
 # airfoil_multi_obj_opt
 This contains the results of my multi-objective airfoil optimization project in my master's research.
 
+- [Interactive dashboard on GitHub Pages](https://alfiyandyhr.github.io/airfoil_multi_obj_opt/)
+- [Dash dashboard on Render](https://airfoil-multi-obj-opt-alfi.onrender.com/)
+
+## GitHub Pages dashboard
+
+Compare the LHS, DCGAN, and DCGAN+GF designs in the drag-versus-lift plot. Select a point or choose an airfoil to see its metrics, CFD image, and geometry. The first-generation DCGAN+GF designs share CFD images and profiles with the corresponding DCGAN designs. The build checks their geometry inputs and aerodynamic coefficients before using those assets.
+
+GitHub Actions builds and deploys the static dashboard from `main`. To preview it locally, run the following from the repository root and open [http://localhost:8000](http://localhost:8000).
+
+```bash
+npm ci
+npm run build
+python3 -m http.server 8000 --directory dist
+```
+
 ## Run the dashboard locally
 
 From the repository root, create a Conda environment and install the dependencies:

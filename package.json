@@ -1,0 +1,10 @@
+{
+  "name": "airfoil-multi-obj-opt",
+  "private": true,
+  "scripts": {
+    "build": "python3 sources/build_pages.py"
+  },
+  "dependencies": {
+    "plotly.js-basic-dist-min": "4.4.0"
+  }
+}

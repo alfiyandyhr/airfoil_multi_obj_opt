@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Pareto designs, CFD results, and geometry from a multi-objective airfoil optimization study.">
+  <title>Multi-Objective Airfoil Optimization</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/plotly-basic.min.js"></script>
+  <script defer src="./dashboard.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Multi-Objective Airfoil Optimization</h1>
+        <p>@alfiyandyhr · Institute of Fluid Science, Tohoku University</p>
+      </div>
+      <a href="https://github.com/alfiyandyhr/airfoil_multi_obj_opt">Source on GitHub</a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="study-conditions">
+      <p>Minimize <i>C</i><sub>D</sub> and −<i>C</i><sub>L</sub> subject to <i>A</i><sub>FFD</sub> ≥ 0.9<i>A</i><sub>FFD,base</sub></p>
+      <p>Re = 7.04 × 10<sup>6</sup> <span>Mach 0.73</span> <span>Angle of attack 2°</span></p>
+    </div>
+    <p id="status" role="status">Loading optimization results…</p>
+    <div id="dashboard" class="dashboard" hidden>
+      <section class="panel" aria-labelledby="design-space-title">
+        <div class="panel-heading">
+          <h2 id="design-space-title">Design space</h2>
+          <p>Select a point or choose an airfoil to inspect its CFD results and geometry.</p>
+        </div>
+        <div class="controls">
+          <fieldset>
+            <legend>Optimization method</legend>
+            <div class="methods">
+              <label><input type="radio" name="method" value="LHS" checked><span>LHS</span></label>
+              <label><input type="radio" name="method" value="DCGAN"><span>DCGAN</span></label>
+              <label><input type="radio" name="method" value="DCGAN+GF"><span>DCGAN+GF</span></label>
+            </div>
+          </fieldset>
+          <label class="candidate-label" for="candidate">Airfoil <select id="candidate"></select></label>
+        </div>
+        <div id="scatter" class="scatter" aria-label="Drag coefficient versus negative lift coefficient"></div>
+      </section>
+      <section class="panel" aria-labelledby="selected-name">
+        <div class="panel-heading selected-heading">
+          <h2 id="selected-name" aria-live="polite"></h2>
+          <p id="feasibility"></p>
+        </div>
+        <dl class="metrics">
+          <div><dt>Drag coefficient</dt><dd id="drag"></dd></div>
+          <div><dt>Lift coefficient</dt><dd id="lift"></dd></div>
+          <div><dt>Area constraint</dt><dd id="area"></dd></div>
+          <div><dt>Constraint violation</dt><dd id="violation"></dd></div>
+          <div><dt>GF score</dt><dd id="gf-score"></dd></div>
+        </dl>
+        <div class="detail">
+          <h3>CFD result</h3>
+          <p id="image-status" class="detail-status" role="status" hidden></p>
+          <img id="cfd-image" alt="" hidden>
+        </div>
+        <div class="detail">
+          <h3>Airfoil profile</h3>
+          <p id="profile-status" class="detail-status" role="status" hidden></p>
+          <div id="profile" class="profile" aria-label="Airfoil surface coordinates" hidden></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
